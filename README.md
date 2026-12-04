@@ -43,12 +43,12 @@ Isoler deux VLANs derrière un FortiGate, n'autoriser que les flux définis par 
 
 | Test | Résultat |
 |------|----------|
-| Interfaces de l'étape 1 | ✅ port1 en DHCP (192.168.232.130), port2 à 172.16.0.1/24 |
-| DHCP et DNS sur les VLANs | ✅ Adresse, passerelle et DNS reçus ; google.com résolu |
-| Sortie Internet de VLAN 10 | ✅ Log : policy 2, accept, SNAT vers 192.168.42.108 |
-| Isolation VLAN 20 → VLAN 10 | ✅ Debug flow : route trouvée, puis refus par la politique 0 (deny implicite) |
-| Publication du serveur web | ✅ 192.168.42.108:8080 → 10.10.20.10:80, politique correspondant au service HTTP traduit |
-| Sauvegarde de la configuration | ✅ Révision « project1-working » enregistrée |
+| Interfaces de l'étape 1 |  port1 en DHCP (192.168.232.130), port2 à 172.16.0.1/24 |
+| DHCP et DNS sur les VLANs |  Adresse, passerelle et DNS reçus ; google.com résolu |
+| Sortie Internet de VLAN 10 |  Log : policy 2, accept, SNAT vers 192.168.42.108 |
+| Isolation VLAN 20 → VLAN 10 |  Debug flow : route trouvée, puis refus par la politique 0 (deny implicite) |
+| Publication du serveur web |  192.168.42.108:8080 → 10.10.20.10:80, politique correspondant au service HTTP traduit |
+| Sauvegarde de la configuration |  Révision « project1-working » enregistrée |
 
 ## Technologies
 
