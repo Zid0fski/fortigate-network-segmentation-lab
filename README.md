@@ -24,9 +24,11 @@ Isoler deux VLANs derrière un FortiGate, n'autoriser que les flux définis par 
 - **Publication** : `192.168.42.108:8080` → `10.10.20.10:80` via le VIP `WEB-VIP`.
 
 ![Topologie GNS3](topologie-gns3.png)
+
 *Topologie GNS3 de l'étape 2 : FortiGate, switch 802.1Q, postes clients et accès Internet via NAT*
 
 ![Interfaces étape 1](interfaces-etape1.png)
+
 *Étape 1 (VMware) : port1 en DHCP (WAN via NAT VMware), port2 en statique 172.16.0.1/24 (LAN)*
 
 ## Ce que j'ai fait
