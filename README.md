@@ -13,13 +13,21 @@ Isoler deux VLANs derrière un FortiGate, n'autoriser que les flux définis par 
 | 1 | VMware | port1 WAN (NAT VMware, DHCP) · port2 LAN 172.16.0.1/24 · client Linux Mint 172.16.0.50 | Passerelle de base avec NAT sortant |
 | 2 | GNS3 | port1 : WAN non tagué (192.168.42.108) + sous-interfaces VLAN 10 et VLAN 20 | Segmentation et filtrage |
 
+> Les adresses WAN diffèrent entre les deux étapes (192.168.232.130 puis 192.168.42.108) car chaque étape utilise un réseau NAT différent (VMware, puis GNS3).
+
 | VLAN | Sous-réseau | Passerelle | Hôtes |
 |------|-------------|------------|-------|
 | 10 | 10.10.10.0/24 | 10.10.10.1 (DHCP .100–.199) | Client 10.10.10.100 |
-| 20 | 10.10.20.0/24 | FortiGate (DHCP) | Hôte 10.10.20.100 · serveur web 10.10.20.10 |
+| 20 | 10.10.20.0/24 | Interface VLAN 20 du FortiGate (DHCP) | Hôte 10.10.20.100 · serveur web 10.10.20.10 |
 
 - **Routage inter-VLAN** assuré par le FortiGate : tout flux entre VLANs doit passer par une politique.
 - **Publication** : `192.168.42.108:8080` → `10.10.20.10:80` via le VIP `WEB-VIP`.
+
+![Topologie GNS3](topologie-gns3.png)
+*Topologie GNS3 de l'étape 2 : FortiGate, switch 802.1Q, postes clients et accès Internet via NAT*
+
+![Interfaces étape 1](interfaces-etape1.png)
+*Étape 1 (VMware) : port1 en DHCP (WAN via NAT VMware), port2 en statique 172.16.0.1/24 (LAN)*
 
 ## Ce que j'ai fait
 
